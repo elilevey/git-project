@@ -6,12 +6,12 @@ set -e -u -o pipefail
 
 # --- settings ---
 HN_API="https://hacker-news.firebaseio.com/v0"
-FINNHUB_API="https://finnhub.io/api/v1"
-KEY_FILE="$HOME/.finnhub_key"
+QUOTE_API="https://api.twelvedata.com/quote"
+KEY_FILE="$HOME/.twelvedata_key"
 TICKERS_FILE="tickers.csv"
 TOP_N=30
 BASELINES="QQQ IWM"
-CURL="curl -sS --fail --max-time 20 --retry 2"
+USER_AGENT="HN-Stocks/1.0 (Eli Levey; eli.levey@post.runi.ac.il; +https://github.com/elilevey/git-project) curl"
 
 # --- time and target path (one moment, UTC) ---
 now=$(date -u +%s)
@@ -31,11 +31,25 @@ fi
 tmp=$(mktemp -d "./.collect.XXXXXX")
 trap 'rm -rf "$tmp"' EXIT
 
-# --- HN: front page and details of the top posts ---
-$CURL "$HN_API/topstories.json" > "$tmp/hn_top.json"
+# fetch URL OUTFILE: download with retries, a time limit and a polite
+# User-Agent. Succeeds only if the server answered with HTTP 200.
+fetch() {
+    local code
+    code=$(curl -sS --retry 3 --retry-delay 5 --max-time 60 \
+                --user-agent "$USER_AGENT" \
+                -o "$2" -w '%{http_code}' "$1") || code="000"
+    if [ "$code" != "200" ]; then
+        echo "collect.sh: HTTP $code from ${1%%\?*}" >&2
+        return 1
+    fi
+}
+
+# --- HN: front page and details of the top posts (required) ---
+fetch "$HN_API/topstories.json" "$tmp/hn_top.json"
+jq -e 'type == "array" and length > 0' "$tmp/hn_top.json" > /dev/null
 for id in $(jq -r ".[:$TOP_N][]" "$tmp/hn_top.json"); do
-    $CURL "$HN_API/item/$id.json"
-    echo
+    fetch "$HN_API/item/$id.json" "$tmp/item.json"
+    jq -c . "$tmp/item.json"
 done > "$tmp/hn_items.jsonl"
 
 # --- find companies: post domain matches a table domain, or ends with "." + it ---
@@ -49,10 +63,19 @@ awk -F, '
     }' "$TICKERS_FILE" "$tmp/domains.txt" > "$tmp/matched.txt"
 tickers=$( { echo "$BASELINES" | tr ' ' '\n'; cat "$tmp/matched.txt"; } | sort -u)
 
-# --- stock quotes ---
+# --- stock quotes (Twelve Data). A failed quote does not lose the HN data:
+#     it is saved as {"symbol": ..., "error": ...} instead. ---
 key=$(cat "$KEY_FILE")
 for s in $tickers; do
-    $CURL "$FINNHUB_API/quote?symbol=$s&token=$key" | jq -c --arg s "$s" '{symbol: $s} + .'
+    rm -f "$tmp/quote.json"
+    if fetch "$QUOTE_API?symbol=$s&apikey=$key" "$tmp/quote.json" \
+       && jq -e '.close != null' "$tmp/quote.json" > /dev/null 2>&1; then
+        jq -c --arg s "$s" '{symbol: $s} + .' "$tmp/quote.json"
+    else
+        msg=$(jq -r '.message // empty' "$tmp/quote.json" 2>/dev/null || true)
+        echo "collect.sh: no quote for $s ${msg:+($msg)}" >&2
+        jq -nc --arg s "$s" --arg m "${msg:-request failed}" '{symbol: $s, error: $m}'
+    fi
 done > "$tmp/quotes.jsonl"
 
 # --- combine everything into one file ---
@@ -61,12 +84,15 @@ jq -n \
     --slurpfile hn_top "$tmp/hn_top.json" \
     --slurpfile hn_items "$tmp/hn_items.jsonl" \
     --slurpfile quotes "$tmp/quotes.jsonl" \
-    '{sample_time: $sample_time, hn_top: $hn_top[0], hn_items: $hn_items, quotes: $quotes}' \
+    '{sample_time: $sample_time, quote_source: "twelvedata",
+      hn_top: $hn_top[0], hn_items: $hn_items, quotes: $quotes}' \
     > "$tmp/sample.json"
 
-# --- validate: valid JSON, all posts present, every quote has a price ---
+# --- validate: valid JSON, all posts present, every ticker has a quote or an error ---
 jq -e --argjson n "$TOP_N" \
-    '(.hn_items | length) == $n and (.quotes | length) > 0 and all(.quotes[]; .c != null and .c != 0)' \
+    '(.hn_items | length) == $n
+     and (.quotes | length) > 0
+     and all(.quotes[]; .close != null or .error != null)' \
     "$tmp/sample.json" > /dev/null
 
 # --- only now, move the complete file into raw/ ---
