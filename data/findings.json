@@ -1,0 +1,657 @@
+{
+  "question": "Does a company's stock move more than the market within 1 hour, 1 day and 1 week of its post reaching the HN front page, and is the effect larger for small companies?",
+  "data_from": "2026-11-19T14:36:00Z",
+  "data_to": "2026-12-28T13:30:01Z",
+  "method": {
+    "event": "first sample in which a post from a company domain (tickers.csv) is in the HN top 30",
+    "return": "percent change of price from the event sample to the latest sample at or before event + window",
+    "abnormal_return": "stock return minus benchmark return (QQQ for large, IWM for small)",
+    "max_sample_age": {
+      "1h": "0:35:00",
+      "1d": "3:00:00",
+      "1w": "1 day, 0:00:00"
+    },
+    "1h_only_when_market_open": true,
+    "note": "stock quotes are collected only while the company is on the front page, so a window has no result when the company was not on the front page at its end"
+  },
+  "groups": {
+    "large": {
+      "symbols": [
+        "ANT",
+        "GOOGL"
+      ],
+      "events": 17,
+      "windows": {
+        "1h": {
+          "n": 9,
+          "mean_abnormal_pct": 0.154,
+          "median_abnormal_pct": 0.204,
+          "mean_abs_abnormal_pct": 0.301,
+          "n_positive": 7
+        },
+        "1d": {
+          "n": 9,
+          "mean_abnormal_pct": -0.499,
+          "median_abnormal_pct": -0.413,
+          "mean_abs_abnormal_pct": 1.421,
+          "n_positive": 3
+        },
+        "1w": {
+          "n": 10,
+          "mean_abnormal_pct": 6.932,
+          "median_abnormal_pct": 7.827,
+          "mean_abs_abnormal_pct": 7.494,
+          "n_positive": 9
+        }
+      }
+    },
+    "small": {
+      "symbols": [
+        "SNOW"
+      ],
+      "events": 1,
+      "windows": {
+        "1h": {
+          "n": 1,
+          "mean_abnormal_pct": 0.776,
+          "median_abnormal_pct": 0.776,
+          "mean_abs_abnormal_pct": 0.776,
+          "n_positive": 1
+        },
+        "1d": {
+          "n": 0,
+          "mean_abnormal_pct": null,
+          "median_abnormal_pct": null,
+          "mean_abs_abnormal_pct": null,
+          "n_positive": 0
+        },
+        "1w": {
+          "n": 0,
+          "mean_abnormal_pct": null,
+          "median_abnormal_pct": null,
+          "mean_abs_abnormal_pct": null,
+          "n_positive": 0
+        }
+      }
+    }
+  },
+  "by_symbol": {
+    "ANT": {
+      "1h": {
+        "n": 3,
+        "mean_abnormal_pct": 0.179,
+        "median_abnormal_pct": 0.409,
+        "mean_abs_abnormal_pct": 0.4,
+        "n_positive": 2
+      },
+      "1d": {
+        "n": 4,
+        "mean_abnormal_pct": -0.256,
+        "median_abnormal_pct": -1.052,
+        "mean_abs_abnormal_pct": 2.264,
+        "n_positive": 1
+      },
+      "1w": {
+        "n": 6,
+        "mean_abnormal_pct": 10.172,
+        "median_abnormal_pct": 9.859,
+        "mean_abs_abnormal_pct": 10.172,
+        "n_positive": 6
+      }
+    },
+    "GOOGL": {
+      "1h": {
+        "n": 6,
+        "mean_abnormal_pct": 0.142,
+        "median_abnormal_pct": 0.185,
+        "mean_abs_abnormal_pct": 0.251,
+        "n_positive": 5
+      },
+      "1d": {
+        "n": 5,
+        "mean_abnormal_pct": -0.693,
+        "median_abnormal_pct": -0.413,
+        "mean_abs_abnormal_pct": 0.747,
+        "n_positive": 2
+      },
+      "1w": {
+        "n": 4,
+        "mean_abnormal_pct": 2.072,
+        "median_abnormal_pct": 3.593,
+        "mean_abs_abnormal_pct": 3.478,
+        "n_positive": 3
+      }
+    },
+    "SNOW": {
+      "1h": {
+        "n": 1,
+        "mean_abnormal_pct": 0.776,
+        "median_abnormal_pct": 0.776,
+        "mean_abs_abnormal_pct": 0.776,
+        "n_positive": 1
+      },
+      "1d": {
+        "n": 0,
+        "mean_abnormal_pct": null,
+        "median_abnormal_pct": null,
+        "mean_abs_abnormal_pct": null,
+        "n_positive": 0
+      },
+      "1w": {
+        "n": 0,
+        "mean_abnormal_pct": null,
+        "median_abnormal_pct": null,
+        "mean_abs_abnormal_pct": null,
+        "n_positive": 0
+      }
+    }
+  },
+  "events": [
+    {
+      "post_id": "50840859",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "What 490k people told Anthropic they want from AI",
+      "domain": "institute.anthropic.com",
+      "first_rank": 4,
+      "time": "2026-12-10T17:30:01Z",
+      "market_open": true,
+      "price": 120.57,
+      "returns": {
+        "1h": null,
+        "1d": {
+          "stock_pct": -2.463,
+          "market_pct": 0.473,
+          "abnormal_pct": -2.936
+        },
+        "1w": {
+          "stock_pct": 11.57,
+          "market_pct": 3.715,
+          "abnormal_pct": 7.855
+        }
+      }
+    },
+    {
+      "post_id": "50841026",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Gemini Transcribe 1",
+      "domain": "blog.google",
+      "first_rank": 5,
+      "time": "2026-12-10T17:30:01Z",
+      "market_open": true,
+      "price": 273.51,
+      "returns": {
+        "1h": {
+          "stock_pct": -0.49,
+          "market_pct": -0.656,
+          "abnormal_pct": 0.166
+        },
+        "1d": {
+          "stock_pct": -2.013,
+          "market_pct": 0.473,
+          "abnormal_pct": -2.486
+        },
+        "1w": {
+          "stock_pct": 0.903,
+          "market_pct": 3.715,
+          "abnormal_pct": -2.812
+        }
+      }
+    },
+    {
+      "post_id": "50847451",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Pretraining Data Can Play a Large Role in Misalignment",
+      "domain": "alignment.anthropic.com",
+      "first_rank": 10,
+      "time": "2026-12-11T02:30:01Z",
+      "market_open": false,
+      "price": 116.2,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.0,
+          "market_pct": 0.0,
+          "abnormal_pct": 0.0
+        },
+        "1d": null,
+        "1w": {
+          "stock_pct": 18.33,
+          "market_pct": 5.5,
+          "abnormal_pct": 12.83
+        }
+      }
+    },
+    {
+      "post_id": "50850547",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Anthropic claims that their internal model can improve itself",
+      "domain": "www.anthropic.com",
+      "first_rank": 30,
+      "time": "2026-12-11T12:00:01Z",
+      "market_open": false,
+      "price": 116.2,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.0,
+          "market_pct": 0.0,
+          "abnormal_pct": 0.0
+        },
+        "1d": null,
+        "1w": {
+          "stock_pct": 18.33,
+          "market_pct": 5.5,
+          "abnormal_pct": 12.83
+        }
+      }
+    },
+    {
+      "post_id": "50853105",
+      "symbol": "SNOW",
+      "size": "small",
+      "benchmark": "IWM",
+      "title": "Postgres 19: JIT Defaults Are Flip-Flopping",
+      "domain": "www.snowflake.com",
+      "first_rank": 27,
+      "time": "2026-12-11T17:30:01Z",
+      "market_open": true,
+      "price": 263.81,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.648,
+          "market_pct": -0.128,
+          "abnormal_pct": 0.776
+        },
+        "1d": null,
+        "1w": null
+      }
+    },
+    {
+      "post_id": "50908817",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "domain": "blog.google",
+      "first_rank": 22,
+      "time": "2026-12-15T20:00:01Z",
+      "market_open": true,
+      "price": 263.99,
+      "returns": {
+        "1h": {
+          "stock_pct": -0.523,
+          "market_pct": -0.727,
+          "abnormal_pct": 0.204
+        },
+        "1d": {
+          "stock_pct": 0.849,
+          "market_pct": 1.262,
+          "abnormal_pct": -0.413
+        },
+        "1w": null
+      }
+    },
+    {
+      "post_id": "50911482",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Gemini Decision 2",
+      "domain": "blog.google",
+      "first_rank": 20,
+      "time": "2026-12-15T23:00:01Z",
+      "market_open": false,
+      "price": 262.57001,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.0,
+          "market_pct": 0.0,
+          "abnormal_pct": 0.0
+        },
+        "1d": {
+          "stock_pct": 1.264,
+          "market_pct": 1.966,
+          "abnormal_pct": -0.702
+        },
+        "1w": {
+          "stock_pct": 10.416,
+          "market_pct": 6.809,
+          "abnormal_pct": 3.607
+        }
+      }
+    },
+    {
+      "post_id": "50921547",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Gemini Titanium",
+      "domain": "blog.google",
+      "first_rank": 1,
+      "time": "2026-12-16T16:30:01Z",
+      "market_open": true,
+      "price": 261.89,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.214,
+          "market_pct": 0.542,
+          "abnormal_pct": -0.328
+        },
+        "1d": {
+          "stock_pct": 5.38,
+          "market_pct": 5.253,
+          "abnormal_pct": 0.127
+        },
+        "1w": {
+          "stock_pct": 10.703,
+          "market_pct": 6.79,
+          "abnormal_pct": 3.913
+        }
+      }
+    },
+    {
+      "post_id": "50921499",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "domain": "www.anthropic.com",
+      "first_rank": 30,
+      "time": "2026-12-16T18:00:01Z",
+      "market_open": true,
+      "price": 131.655,
+      "returns": {
+        "1h": null,
+        "1d": {
+          "stock_pct": 3.004,
+          "market_pct": 4.733,
+          "abnormal_pct": -1.729
+        },
+        "1w": {
+          "stock_pct": 15.233,
+          "market_pct": 6.22,
+          "abnormal_pct": 9.013
+        }
+      }
+    },
+    {
+      "post_id": "50923471",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Anthropic Economic Index report: Undercurrents",
+      "domain": "www.anthropic.com",
+      "first_rank": 27,
+      "time": "2026-12-16T19:30:01Z",
+      "market_open": true,
+      "price": 134.03,
+      "returns": {
+        "1h": {
+          "stock_pct": -0.093,
+          "market_pct": 0.239,
+          "abnormal_pct": -0.332
+        },
+        "1d": {
+          "stock_pct": 3.365,
+          "market_pct": 3.739,
+          "abnormal_pct": -0.374
+        },
+        "1w": {
+          "stock_pct": 13.221,
+          "market_pct": 5.422,
+          "abnormal_pct": 7.799
+        }
+      }
+    },
+    {
+      "post_id": "50925298",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Gemini Live 1 and Gemini Live Duplex 1",
+      "domain": "blog.google",
+      "first_rank": 7,
+      "time": "2026-12-16T20:30:01Z",
+      "market_open": true,
+      "price": 266.15,
+      "returns": {
+        "1h": {
+          "stock_pct": -0.141,
+          "market_pct": -0.359,
+          "abnormal_pct": 0.218
+        },
+        "1d": null,
+        "1w": {
+          "stock_pct": 8.931,
+          "market_pct": 5.352,
+          "abnormal_pct": 3.579
+        }
+      }
+    },
+    {
+      "post_id": "50938868",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Claude Conjectures",
+      "domain": "www.anthropic.com",
+      "first_rank": 11,
+      "time": "2026-12-17T17:30:01Z",
+      "market_open": true,
+      "price": 134.52,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.799,
+          "market_pct": 0.39,
+          "abnormal_pct": 0.409
+        },
+        "1d": {
+          "stock_pct": 6.066,
+          "market_pct": 2.05,
+          "abnormal_pct": 4.016
+        },
+        "1w": {
+          "stock_pct": 13.6,
+          "market_pct": 2.895,
+          "abnormal_pct": 10.705
+        }
+      }
+    },
+    {
+      "post_id": "50953587",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Gemini Helium",
+      "domain": "blog.google",
+      "first_rank": 1,
+      "time": "2026-12-18T17:00:01Z",
+      "market_open": true,
+      "price": 281.57,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.355,
+          "market_pct": -0.232,
+          "abnormal_pct": 0.587
+        },
+        "1d": {
+          "stock_pct": 0.327,
+          "market_pct": 0.32,
+          "abnormal_pct": 0.007
+        },
+        "1w": null
+      }
+    },
+    {
+      "post_id": "50960304",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Expanding our safeguards on AI research",
+      "domain": "www.anthropic.com",
+      "first_rank": 10,
+      "time": "2026-12-19T02:30:01Z",
+      "market_open": false,
+      "price": 155.070007,
+      "returns": {
+        "1h": null,
+        "1d": null,
+        "1w": null
+      }
+    },
+    {
+      "post_id": "50995718",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "domain": "www.anthropic.com",
+      "first_rank": 1,
+      "time": "2026-12-21T22:00:01Z",
+      "market_open": false,
+      "price": 148.3019,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.0,
+          "market_pct": -0.001,
+          "abnormal_pct": 0.001
+        },
+        "1d": null,
+        "1w": null
+      }
+    },
+    {
+      "post_id": "51012173",
+      "symbol": "GOOGL",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Google got Gemini back to the frontier",
+      "domain": "blog.google",
+      "first_rank": 25,
+      "time": "2026-12-22T21:00:01Z",
+      "market_open": true,
+      "price": 289.78,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.041,
+          "market_pct": 0.037,
+          "abnormal_pct": 0.004
+        },
+        "1d": null,
+        "1w": null
+      }
+    },
+    {
+      "post_id": "51018462",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "Claude's constitution – Our vision for Claude's character",
+      "domain": "www.anthropic.com",
+      "first_rank": 25,
+      "time": "2026-12-23T05:00:01Z",
+      "market_open": false,
+      "price": 137.85001,
+      "returns": {
+        "1h": null,
+        "1d": null,
+        "1w": null
+      }
+    },
+    {
+      "post_id": "51025439",
+      "symbol": "ANT",
+      "size": "large",
+      "benchmark": "QQQ",
+      "title": "OSS Scanner: Early results and updates",
+      "domain": "www.anthropic.com",
+      "first_rank": 17,
+      "time": "2026-12-23T17:00:01Z",
+      "market_open": true,
+      "price": 150.6,
+      "returns": {
+        "1h": {
+          "stock_pct": 0.737,
+          "market_pct": 0.277,
+          "abnormal_pct": 0.46
+        },
+        "1d": null,
+        "1w": null
+      }
+    }
+  ],
+  "skipped_events": [
+    {
+      "post_id": "50552424",
+      "symbol": "GOOGL",
+      "time": "2026-11-19T07:52:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50553843",
+      "symbol": "ANT",
+      "time": "2026-11-19T07:52:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50548021",
+      "symbol": "MSFT",
+      "time": "2026-11-19T07:52:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50550415",
+      "symbol": "GOOGL",
+      "time": "2026-11-19T07:52:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50554009",
+      "symbol": "PANW",
+      "time": "2026-11-19T07:52:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50510385",
+      "symbol": "META",
+      "time": "2026-11-19T07:52:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50569516",
+      "symbol": "SNOW",
+      "time": "2026-11-20T08:00:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50563148",
+      "symbol": "ANT",
+      "time": "2026-11-20T08:00:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50585593",
+      "symbol": "BLZE",
+      "time": "2026-11-21T08:32:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50599667",
+      "symbol": "BB",
+      "time": "2026-11-22T14:01:00Z",
+      "reason": "no stock quote collected at the time of the post"
+    },
+    {
+      "post_id": "50879762",
+      "symbol": "GOOGL",
+      "time": "2026-12-13T19:30:01Z",
+      "reason": "no stock quote collected at the time of the post"
+    }
+  ]
+}
